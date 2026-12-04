@@ -258,16 +258,14 @@
   flex: 1;
   height: 50px;
   border: 0;
-  border-radius: 12px;
-  background: var(--gold);
-  color: #2C1B14;
-  font: 800 1rem/1 var(--font-ui, 'Inter', system-ui, sans-serif);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  border-radius: 8px;
+  background: var(--cta, #F4A817);
+  color: var(--cta-ink, #2C1B14);
+  font: 800 1.05rem/1 var(--font-ui, 'Inter', system-ui, sans-serif);
   cursor: pointer;
-  transition: background-color 150ms, transform 120ms;
+  transition: filter 150ms, transform 120ms;
 }
-.producto-agregar:hover { background: #FFC04D; }
+.producto-agregar:hover { filter: brightness(1.07); }
 .producto-agregar:active { transform: scale(0.99); }
 .producto-agregar:focus-visible, .producto-cerrar:focus-visible, .producto-cantidad button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
