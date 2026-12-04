@@ -102,16 +102,17 @@ html[data-theme="dark"] .home-slide-price span { color: var(--gold); }
 html[data-theme="dark"] .home-carousel-nav { background: rgba(0, 0, 0, .45); color: #fff; box-shadow: none; }
 html[data-theme="dark"] .home-carousel-nav:hover { background: rgba(0, 0, 0, .65); }
 
-/* Indicadores: barras finas e iguales (28 px; la activa, 44 px) dibujadas con ::before.
-   El botón sigue midiendo 24 px de alto para que sea fácil de tocar. */
+/* Indicadores: círculos de 10 px (el activo, relleno y un poco más grande). El botón mide 24x24 px para que sea fácil de tocar. */
 .home-carousel-dots { gap: 2px; bottom: 16px; }
-.home-carousel-dots button { position: relative; width: 36px; height: 24px; padding: 0; background: none; }
-.home-carousel-dots button[aria-current="true"] { width: 52px; background: none; }
+.home-carousel-dots button { position: relative; width: 24px; height: 24px; padding: 0; background: none; }
+.home-carousel-dots button[aria-current="true"] { width: 24px; background: none; }
 .home-carousel-dots button::before {
-  content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px;
-  background: rgba(255, 255, 255, .5); transition: background-color .25s ease;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgba(255, 255, 255, .55); transition: background-color .25s ease, transform .25s ease;
 }
-.home-carousel-dots button[aria-current="true"]::before { background: var(--gold); }
+.home-carousel-dots button:hover::before { transform: scale(1.2); }
+.home-carousel-dots button[aria-current="true"]::before { background: var(--gold); transform: scale(1.25); }
+.home-carousel-dots button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 50%; }
 @media (max-width: 760px) {
   .home-carousel { --gutter: 3.25rem; }
   .home-carousel-nav { width: 36px; height: 36px; margin-top: -18px; }
