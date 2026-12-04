@@ -340,3 +340,12 @@ html[data-theme="dark"] .sidebar, html[data-theme="noche"] .sidebar {
 }
 html[data-theme="dark"] .sidebar .sb-arrow, html[data-theme="noche"] .sidebar .sb-arrow { border-color: #1A1316; }
 html[data-theme="dark"] .sidebar .sb-logo-icon, html[data-theme="noche"] .sidebar .sb-logo-icon { background: rgba(244, 168, 23, .12); border-color: rgba(244, 168, 23, .3); color: var(--gold, #F4A817); }
+
+/* ── Pie de página: bloque "Contáctenos" (enlace, teléfono de domicilio y servicio, WhatsApp, sede) ── */
+html .gourmet-contact-list { gap: 0.9rem; }
+html .gourmet-contact-list a { color: var(--text); }
+html .gourmet-contact-list .gourmet-contact-main { font-size: 1.02rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+html .gourmet-contact-list .gourmet-contact-phone { font-size: 1.02rem; font-weight: 800; line-height: 1.35; color: var(--text); }
+html .gourmet-contact-list .gourmet-contact-phone a { color: var(--gold-text); white-space: nowrap; text-decoration: none; }
+html .gourmet-contact-list .gourmet-contact-phone a:hover { text-decoration: underline; transform: none; }
+html .gourmet-contact-list .gourmet-contact-sede { font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
