@@ -34,3 +34,6 @@ ControlClientesRestaurante/wwwroot/uploads/avatars/
 
 # Claves temporales generadas para cuentas (nunca subir)
 credenciales-*.txt
+
+# simple-workflow: registros de sesión automáticos (se generan en cada turno)
+.simple-workflow/docs/session-log/
