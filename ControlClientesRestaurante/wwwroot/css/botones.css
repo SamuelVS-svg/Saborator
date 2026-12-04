@@ -1,0 +1,184 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOTONES — un solo estilo para toda la parte del cliente.
+   Tres variantes (usa estas clases en botones nuevos; no crees una clase por pantalla):
+     .btn-primario    acción principal de la pantalla (dorado). Una por pantalla.
+     .btn-secundario  acción de apoyo (contorno).
+     .btn-texto       enlace con aspecto de botón ("Volver", "Cancelar").
+   Tamaño pequeño: añade .btn-peq (banner de cookies, tarjetas compactas).
+   Las clases antiguas de botón dorado se listan abajo y heredan este mismo estilo.
+   Forma de referencia: el botón "Pide aquí" del carrusel.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Primario ── */
+html body .btn-primario,
+html body .home-cta,
+html body .drawer-checkout-btn,
+html body .cart-aviso-btn,
+html body .producto-agregar,
+html body .btn-rastrear,
+html body .btn-pagar-now,
+html body .btn-confirm-order,
+html body .btn-confirm-reserva,
+html body .btn-kfc-cta.red,
+html body .btn-submit-resena,
+html body .btn-nueva-resena,
+html body .btn-nf-gold,
+html body .btn-comp-gold,
+html body .btn-legal-cookies,
+html body .btn-cookie-accept-all,
+html body .btn-cookie-accept-all-modal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.85rem 1.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cta, #F4A817);
+  color: var(--cta-ink, #2C1B14);
+  font: 800 1.05rem/1.2 var(--font-ui, 'Inter', system-ui, sans-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 120ms ease, background-color 150ms ease;
+}
+html body .btn-primario:hover,
+html body .home-cta:hover,
+html body .drawer-checkout-btn:hover,
+html body .cart-aviso-btn:hover,
+html body .producto-agregar:hover,
+html body .btn-rastrear:hover,
+html body .btn-pagar-now:hover,
+html body .btn-confirm-order:hover,
+html body .btn-confirm-reserva:hover,
+html body .btn-kfc-cta.red:hover,
+html body .btn-submit-resena:hover,
+html body .btn-nueva-resena:hover,
+html body .btn-nf-gold:hover,
+html body .btn-comp-gold:hover,
+html body .btn-legal-cookies:hover,
+html body .btn-cookie-accept-all:hover,
+html body .btn-cookie-accept-all-modal:hover {
+  background: var(--cta, #F4A817);
+  color: var(--cta-ink, #2C1B14);
+  filter: brightness(1.07);
+  box-shadow: none;
+  transform: none;
+}
+html body .btn-primario:active,
+html body .home-cta:active,
+html body .drawer-checkout-btn:active,
+html body .cart-aviso-btn:active,
+html body .producto-agregar:active,
+html body .btn-rastrear:active,
+html body .btn-pagar-now:active,
+html body .btn-confirm-order:active,
+html body .btn-confirm-reserva:active,
+html body .btn-kfc-cta.red:active,
+html body .btn-submit-resena:active,
+html body .btn-nueva-resena:active,
+html body .btn-nf-gold:active,
+html body .btn-comp-gold:active,
+html body .btn-legal-cookies:active,
+html body .btn-cookie-accept-all:active,
+html body .btn-cookie-accept-all-modal:active { transform: scale(0.98); }
+html body .btn-primario:focus-visible,
+html body .home-cta:focus-visible,
+html body .drawer-checkout-btn:focus-visible,
+html body .cart-aviso-btn:focus-visible,
+html body .producto-agregar:focus-visible,
+html body .btn-rastrear:focus-visible,
+html body .btn-pagar-now:focus-visible,
+html body .btn-confirm-order:focus-visible,
+html body .btn-confirm-reserva:focus-visible,
+html body .btn-kfc-cta.red:focus-visible,
+html body .btn-submit-resena:focus-visible,
+html body .btn-nueva-resena:focus-visible,
+html body .btn-nf-gold:focus-visible,
+html body .btn-comp-gold:focus-visible,
+html body .btn-legal-cookies:focus-visible,
+html body .btn-cookie-accept-all:focus-visible,
+html body .btn-cookie-accept-all-modal:focus-visible { outline: 2px solid var(--text, #2C1B14); outline-offset: 2px; }
+
+/* Botones que ocupan todo el ancho de su tarjeta */
+html body .drawer-checkout-btn,
+html body .producto-agregar,
+html body .btn-rastrear,
+html body .btn-pagar-now,
+html body .btn-confirm-order,
+html body .btn-confirm-reserva,
+html body .btn-kfc-cta.red { width: 100%; }
+
+/* Estado deshabilitado / cargando (igual en todos) */
+html body .btn-primario:disabled,
+html body .btn-primario[aria-disabled="true"],
+html body .btn-pagar-now:disabled,
+html body .btn-confirm-order:disabled,
+html body .btn-confirm-reserva:disabled,
+html body .btn-kfc-cta.red:disabled,
+html body .drawer-checkout-btn.is-disabled {
+  background: var(--line-2, #DDD0BC);
+  color: var(--faint, #7B6A5F);
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* ── Pequeño (banner de cookies y similares) ── */
+html body .btn-peq,
+html body .btn-cookie-accept-all,
+html body .btn-cookie-accept-all-modal,
+html body .btn-legal-cookies,
+html body .btn-nueva-resena,
+html body .btn-submit-resena,
+html body .cart-aviso-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+}
+html body .cart-aviso-btn { width: 100%; justify-content: space-between; }
+
+/* ── Secundario ── */
+html body .btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.85rem 1.9rem;
+  border: 1.5px solid var(--text, #2C1B14);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text, #2C1B14);
+  font: 800 1.05rem/1.2 var(--font-ui, 'Inter', system-ui, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+html body .btn-secundario:hover { background: var(--brand-soft, rgba(31, 18, 12, 0.1)); }
+html body .btn-secundario:active { transform: scale(0.98); }
+html body .btn-secundario:focus-visible { outline: 2px solid var(--text, #2C1B14); outline-offset: 2px; }
+
+/* ── Texto ── */
+html body .btn-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--text, #2C1B14);
+  font: 700 0.95rem/1.2 var(--font-ui, 'Inter', system-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+html body .btn-texto:hover { color: var(--gold-text, #9A6700); }
+html body .btn-texto:focus-visible { outline: 2px solid var(--text, #2C1B14); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .btn-primario, html body .btn-secundario { transition: none; }
+}
