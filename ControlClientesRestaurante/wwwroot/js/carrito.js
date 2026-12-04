@@ -205,21 +205,24 @@ function renderDrawerItems(subtotal, envio, totalFinal, ahorroCombos) {
 
     if (modalidadEntrega === 'Domicilio' && subtotal < LIMITE_MINIMO && cart.length > 0) {
         if (minAlert) {
-            minAlert.style.display = 'block';
-            const faltante = LIMITE_MINIMO - subtotal;
-            document.getElementById('drawerMinFaltante').textContent = `$${faltante.toLocaleString('es-CO')} COP`;
+            minAlert.hidden = false;
+            document.getElementById('drawerMinFaltante').textContent = `$${(LIMITE_MINIMO - subtotal).toLocaleString('es-CO')}`;
+            const barra = document.getElementById('drawerMinBar');
+            if (barra) barra.style.width = Math.min(100, Math.round(subtotal / LIMITE_MINIMO * 100)) + '%';
         }
         if (checkoutBtn) {
-            checkoutBtn.style.opacity = '0.5';
-            checkoutBtn.onclick = function(e) {
+            checkoutBtn.classList.add('is-disabled');
+            checkoutBtn.setAttribute('aria-disabled', 'true');
+            checkoutBtn.onclick = function (e) {          // en vez de una alerta del navegador, se resalta el aviso
                 e.preventDefault();
-                alert(`El pedido mínimo para despacho a domicilio es de $${LIMITE_MINIMO.toLocaleString('es-CO')} COP.\nTe faltan $${(LIMITE_MINIMO - subtotal).toLocaleString('es-CO')} COP para poder enviar a domicilio.`);
+                if (minAlert) { minAlert.classList.remove('destello'); void minAlert.offsetWidth; minAlert.classList.add('destello'); }
             };
         }
     } else {
-        if (minAlert) minAlert.style.display = 'none';
+        if (minAlert) minAlert.hidden = true;
         if (checkoutBtn) {
-            checkoutBtn.style.opacity = '1';
+            checkoutBtn.classList.remove('is-disabled');
+            checkoutBtn.removeAttribute('aria-disabled');
             checkoutBtn.onclick = null;
         }
     }

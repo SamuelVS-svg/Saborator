@@ -123,12 +123,10 @@
 
         <div class="drawer-footer">
             <!-- Alerta de Pedido Mínimo de Domicilio -->
-            <div id="drawerMinAlert" style="display:none;margin-bottom:0.75rem;padding:0.65rem 0.85rem;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);border-radius:10px;font-size:0.78rem;color:#FCA5A5;line-height:1.4;">
-                <div style="font-weight:700;display:flex;align-items:center;gap:5px;margin-bottom:2px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    <span>Límite Mínimo de Domicilio: $20.000 COP</span>
-                </div>
-                <span>Te faltan <strong id="drawerMinFaltante" style="color:#FFF;">$0</strong> en comida para habilitar el domicilio. Puedes agregar más platos o elegir "Para Llevar".</span>
+            <div class="drawer-min" id="drawerMinAlert" role="status" hidden>
+                <div>Pedido mínimo para domicilio: <strong>$20.000</strong>. Te faltan <strong id="drawerMinFaltante">$0</strong>.</div>
+                <div class="drawer-min-bar" aria-hidden="true"><span id="drawerMinBar"></span></div>
+                <button type="button" class="drawer-min-link" onclick="abrirModalModalidad()">Prefiero recoger en el restaurante</button>
             </div>
 
             <div class="drawer-totals">

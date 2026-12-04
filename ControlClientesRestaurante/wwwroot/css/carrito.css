@@ -8,9 +8,9 @@
 .cart-drawer-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(10, 2, 4, 0.75);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(31, 18, 12, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 220;
     opacity: 0;
     pointer-events: none;
@@ -27,15 +27,15 @@
     bottom: 0;
     width: 100%;
     max-width: 440px;
-    background: #1F120C;
-    border-left: 1px solid rgba(244, 168, 23, 0.3);
+    background: var(--surface, #fff);
+    border-left: 1px solid var(--line, #E8DFD0);
     z-index: 230;
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
     transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: -15px 0 45px rgba(0, 0, 0, 0.6);
-    color: #FFFFFF;
+    box-shadow: -14px 0 40px rgba(31, 18, 12, 0.28);
+    color: var(--text, #2C1B14);
 }
 .cart-drawer-overlay.open .cart-drawer {
     transform: translateX(0);
@@ -44,20 +44,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 1.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.35rem 1.75rem;
+    border-bottom: 1px solid var(--line, #E8DFD0);
 }
 .drawer-title {
     font-family: var(--font-serif, 'Inter', system-ui, sans-serif);
     font-size: 1.85rem;
     font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     margin: 0;
-    color: #FFFFFF;
+    color: var(--text, #2C1B14);
 }
 .drawer-close {
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted, #6E5D53);
     font-size: 1.5rem;
     cursor: pointer;
     min-width: 40px;
@@ -70,12 +72,12 @@
     transition: color 140ms ease, background 140ms ease;
 }
 .drawer-close:hover {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--text, #2C1B14);
+    background: var(--brand-soft, rgba(31, 18, 12, 0.1));
 }
 .drawer-modality-bar {
-    background: rgba(244, 168, 23, 0.1);
-    border-bottom: 1px solid rgba(244, 168, 23, 0.2);
+    background: rgba(244, 168, 23, 0.12);
+    border-bottom: 1px solid var(--line, #E8DFD0);
     padding: 0.75rem 1.75rem;
     display: flex;
     align-items: center;
@@ -86,11 +88,11 @@
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    color: var(--gold, #F4A817);
+    color: var(--gold-text, #9A6700);
     font-weight: 700;
 }
 .drawer-mod-change {
-    color: #FFFFFF;
+    color: var(--text, #2C1B14);
     text-decoration: underline;
     font-size: 0.78rem;
     cursor: pointer;
@@ -106,7 +108,7 @@
     display: flex;
     gap: 0.95rem;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--line, #E8DFD0);
 }
 .drawer-item-img {
     width: 64px;
@@ -115,7 +117,7 @@
     background-size: cover;
     background-position: center;
     background-color: #000;
-    border: 1px solid rgba(244, 168, 23, 0.3);
+    border: 1px solid var(--line-2, #DDD0BC);
     flex-shrink: 0;
 }
 .drawer-item-details {
@@ -131,14 +133,14 @@
 }
 .drawer-item-name {
     font-weight: 600;
-    font-size: 0.92rem;
-    color: #FFFFFF;
+    font-size: 0.95rem;
+    color: var(--text, #2C1B14);
     margin-right: 0.5rem;
 }
 .drawer-item-remove {
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--faint, #7B6A5F);
     cursor: pointer;
     padding: 0;
     transition: color 140ms ease;
@@ -155,8 +157,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--surface-2, #F5EFEB);
+    border: 1px solid var(--line-2, #DDD0BC);
     border-radius: 999px;
     padding: 0.2rem 0.45rem;
 }
@@ -165,8 +167,8 @@
     height: 22px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
+    background: var(--line, #E8DFD0);
+    color: var(--text, #2C1B14);
     font-weight: 800;
     font-size: 0.85rem;
     display: flex;
@@ -179,20 +181,20 @@
 .cart-stepper-count {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text, #2C1B14);
     min-width: 18px;
     text-align: center;
 }
 .drawer-item-price {
     font-size: 0.95rem;
     font-weight: 800;
-    color: var(--gold, #F4A817);
+    color: var(--text, #2C1B14);
 }
 
 .drawer-footer {
-    padding: 1.5rem 1.75rem;
-    background: #150508;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.35rem 1.75rem 1.5rem;
+    background: var(--surface-2, #F5EFEB);
+    border-top: 1px solid var(--line, #E8DFD0);
 }
 .drawer-totals {
     display: flex;
@@ -204,39 +206,54 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--muted, #6E5D53);
 }
 .drawer-total-row.final {
     font-size: 1.25rem;
     font-weight: 800;
-    color: #FFFFFF;
-    border-top: 1px dashed rgba(244, 168, 23, 0.35);
+    color: var(--text, #2C1B14);
+    border-top: 1px dashed var(--line-2, #DDD0BC);
     padding-top: 0.65rem;
     margin-top: 0.25rem;
 }
 .drawer-total-row.final span:last-child {
-    color: var(--gold, #F4A817);
+    color: var(--text, #2C1B14);
 }
 .drawer-checkout-btn {
     width: 100%;
     padding: 1rem;
-    background: linear-gradient(135deg, var(--gold, #F4A817) 0%, #F4C95D 100%);
-    color: #1F120C;
+    background: var(--gold, #F4A817);
+    color: #2C1B14;
     border: none;
-    border-radius: 14px;
-    font-size: 1rem;
+    border-radius: 12px;
+    font-size: 0.98rem;
     font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    box-shadow: 0 6px 20px rgba(244, 168, 23, 0.4);
-    transition: transform 140ms ease;
+    box-shadow: 0 6px 16px rgba(244, 168, 23, 0.3);
+    transition: transform 140ms ease, background-color 140ms ease;
     text-decoration: none;
 }
-.drawer-checkout-btn:hover { transform: translateY(-2px); }
+.drawer-checkout-btn:hover { transform: translateY(-1px); background: #FFC04D; }
 .drawer-checkout-btn:active { transform: scale(0.98); }
+.drawer-checkout-btn.is-disabled { background: var(--line-2, #DDD0BC); color: var(--faint, #7B6A5F); box-shadow: none; cursor: not-allowed; }
+.drawer-checkout-btn.is-disabled:hover { transform: none; background: var(--line-2, #DDD0BC); }
+
+/* Pedido mínimo de domicilio: aviso informativo con barra de avance (antes: caja roja de error) */
+.drawer-min { margin-bottom: 1rem; padding: 0.8rem 0.95rem; background: rgba(244, 168, 23, 0.12); border: 1px solid rgba(244, 168, 23, 0.4); border-radius: 12px; font-size: 0.84rem; line-height: 1.4; color: var(--text, #2C1B14); }
+.drawer-min[hidden] { display: none; }
+.drawer-min strong { font-weight: 800; }
+.drawer-min-bar { height: 6px; margin: 0.6rem 0 0.5rem; border-radius: 999px; background: var(--line, #E8DFD0); overflow: hidden; }
+.drawer-min-bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--gold, #F4A817); transition: width 260ms ease; }
+.drawer-min-link { padding: 0; border: 0; background: none; color: var(--text, #2C1B14); font: 700 0.8rem/1.2 var(--font-ui, 'Inter', system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.drawer-min.destello { animation: drawerMinDestello 520ms ease; }
+@keyframes drawerMinDestello { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .drawer-min.destello { animation: none; } .drawer-min-bar > span { transition: none; } }
 
 /* Modal Selector de Modalidad (KFC) */
 .modality-modal-overlay {
@@ -259,7 +276,7 @@
     pointer-events: auto;
 }
 .modality-modal {
-    background: #FFFFFF;
+    background: var(--surface, #FFFFFF);
     border: 1px solid var(--line, #E8DFD0);
     border-radius: 20px;
     max-width: 500px;
@@ -306,7 +323,7 @@
     align-items: center;
     gap: 1rem;
     border: 2px solid var(--line, #E8DFD0);
-    background: #FBF7EE;
+    background: var(--surface-2, #FBF7EE);
     border-radius: 14px;
     padding: 1rem 1.15rem;
     cursor: pointer;
@@ -316,16 +333,16 @@
 }
 .mod-option-btn:hover {
     border-color: var(--gold, #F4A817);
-    background: #FFFFFF;
+    background: var(--surface, #FFFFFF);
     transform: translateY(-1px);
 }
 .mod-option-btn.active {
-    border-color: var(--brand, #1F120C);
-    background: #FFFFFF;
+    border-color: var(--gold, #F4A817);
+    background: var(--surface, #FFFFFF);
     box-shadow: 0 0 0 3px rgba(31, 18, 12, 0.1);
 }
 .mod-opt-icon { font-size: 1.6rem; }
-.mod-opt-title { font-weight: 700; font-size: 0.95rem; color: #1F120C; }
+.mod-opt-title { font-weight: 700; font-size: 0.95rem; color: var(--text, #2C1B14); }
 .mod-opt-desc { font-size: 0.78rem; color: var(--muted, #6E5C50); }
 
 /* Fila de ahorro por combo en el carrito */
@@ -345,7 +362,7 @@
 body.carrito-abierto .luxury-whatsapp-wrap { display: none !important; }
 
 /* Comentario que el cliente dejó en un producto (ej. "sin cebolla") */
-.drawer-item-nota { margin: 0.2rem 0 0.35rem; font-size: 0.78rem; line-height: 1.3; font-style: italic; color: rgba(255, 255, 255, 0.72); overflow-wrap: anywhere; }
+.drawer-item-nota { margin: 0.2rem 0 0.35rem; font-size: 0.78rem; line-height: 1.3; font-style: italic; color: var(--muted, #6E5D53); overflow-wrap: anywhere; }
 
 /* ── Aviso "Añadido a tu carrito": aparece junto a la barra superior unos segundos y lleva al carrito ── */
 .cart-aviso {
