@@ -46,7 +46,6 @@
         var d = estado.card.dataset;
         cartAgregar(Number(d.id), d.nombre, Number(d.precio), d.imgCarrito, null, estado.cantidad, el('productoNotaTxt').value.trim());
         cerrar();
-        if (typeof abrirDrawerCarrito === 'function') abrirDrawerCarrito();
     }
 
     document.addEventListener('DOMContentLoaded', function () {

@@ -82,6 +82,7 @@ function cartAgregar(id, nombre, precio, imgUrl, btn, cantidad, nota) {
         });
     }
     guardarCart();
+    if (!window.__sinAvisoCarrito) mostrarAvisoCarrito(nombre, foto, precioNum, cant, notaTxt);
 
     // Feedback táctil visual en el botón
     if (btn) {
@@ -112,7 +113,9 @@ function cartCambiarCantidad(id, delta) {
 function pedirCombo(id) {
     const combo = window.SaboratorCombos && SaboratorCombos.porId(id);
     if (!combo) return;
+    window.__sinAvisoCarrito = true;            // un combo agrega varias líneas: se abre el carrito en vez de un aviso por línea
     combo.lineas.forEach(l => { for (let k = 0; k < l.cantidad; k++) cartAgregar(l.productoId, l.nombre, l.precioUnitario, l.imagen); });
+    window.__sinAvisoCarrito = false;
     abrirDrawerCarrito();
 }
 
@@ -135,22 +138,7 @@ function actualizarUI() {
         navBadge.style.display = totalItems > 0 ? 'flex' : 'none';
     }
 
-    // 2. Barra Flotante Inferior
-    const floatBar = document.getElementById('cartFloatingBar');
-    if (floatBar) {
-        if (totalItems > 0) {
-            floatBar.classList.add('visible');
-            document.getElementById('floatItemCount').textContent = totalItems;
-            document.getElementById('floatSubtotalVal').textContent = `$${(subtotal - ahorroCombos.total).toLocaleString('es-CO')} COP`;
-            document.getElementById('floatModeVal').textContent = modalidadEntrega === 'Domicilio' 
-                ? `Domicilio ($${costoEnvioGuardado.toLocaleString('es-CO')} - ${barrioGuardado})` 
-                : (modalidadEntrega === 'ParaLlevar' ? 'Retiro en Restaurante' : 'En Mesa');
-        } else {
-            floatBar.classList.remove('visible');
-        }
-    }
-
-    // 3. Renderizar items en Drawer
+    // 2. Renderizar items en Drawer
     renderDrawerItems(subtotal, envio, totalFinal, ahorroCombos);
 }
 
@@ -239,6 +227,7 @@ function renderDrawerItems(subtotal, envio, totalFinal, ahorroCombos) {
 
 // Drawer Open / Close
 function abrirDrawerCarrito() {
+    cerrarAvisoCarrito();
     document.getElementById('cartDrawerOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     document.body.classList.add('carrito-abierto');      // oculta el botón de WhatsApp, que tapaba el botón de pago
@@ -401,3 +390,52 @@ function actualizarModalidadUI() {
 }
 
 document.addEventListener('DOMContentLoaded', initCartEngine);
+
+// ── Aviso "Añadido a tu carrito" (qué se agregó, cuánto y botón para ir al carrito) ──
+let _avisoTimer = null;
+function _escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+
+function mostrarAvisoCarrito(nombre, foto, precio, cantidad, nota) {
+    let el = document.getElementById('cartAviso');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'cartAviso';
+        el.className = 'cart-aviso';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+        el.addEventListener('mouseenter', () => clearTimeout(_avisoTimer));
+        el.addEventListener('mouseleave', () => { _avisoTimer = setTimeout(cerrarAvisoCarrito, 2500); });
+    }
+    const subtotal = cart.reduce((a, x) => a + x.precio * x.cantidad, 0);
+    const ahorro = (window.SaboratorCombos ? SaboratorCombos.descuento(cart).total : 0);
+    const total = Math.max(0, subtotal - ahorro);
+    const detalle = ['Cantidad: ' + cantidad].concat(nota ? ['“' + nota + '”'] : []).join(' · ');
+    el.innerHTML = `
+        <div class="cart-aviso-top">
+            <h3 class="cart-aviso-titulo">Añadido a tu carrito</h3>
+            <button type="button" class="cart-aviso-cerrar" aria-label="Cerrar aviso" onclick="cerrarAvisoCarrito()">&times;</button>
+        </div>
+        <div class="cart-aviso-item">
+            <div class="cart-aviso-foto" style="background-image:url('${_escHtml(foto)}');"></div>
+            <div>
+                <span class="cart-aviso-nombre">${_escHtml(nombre)}</span>
+                <span class="cart-aviso-detalle">${_escHtml(detalle)}</span>
+            </div>
+            <span class="cart-aviso-precio">$${(precio * cantidad).toLocaleString('es-CO')}</span>
+        </div>
+        <button type="button" class="cart-aviso-btn" onclick="abrirDrawerCarrito()">
+            <span>Ver carrito</span><span>$${total.toLocaleString('es-CO')}</span>
+        </button>`;
+    // reinicia la animación aunque ya estuviera visible
+    el.classList.remove('visible'); void el.offsetWidth; el.classList.add('visible');
+    clearTimeout(_avisoTimer);
+    _avisoTimer = setTimeout(cerrarAvisoCarrito, 6000);
+}
+
+function cerrarAvisoCarrito() {
+    clearTimeout(_avisoTimer);
+    const el = document.getElementById('cartAviso');
+    if (el) el.classList.remove('visible');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarAvisoCarrito(); });
