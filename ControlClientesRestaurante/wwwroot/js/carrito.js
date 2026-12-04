@@ -233,12 +233,10 @@ function abrirDrawerCarrito() {
     cerrarAvisoCarrito();
     document.getElementById('cartDrawerOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
-    document.body.classList.add('carrito-abierto');      // oculta el botón de WhatsApp, que tapaba el botón de pago
 }
 function cerrarDrawerCarrito() {
     document.getElementById('cartDrawerOverlay').classList.remove('open');
     document.body.style.overflow = '';
-    document.body.classList.remove('carrito-abierto');
 }
 function clickOverlayDrawer(e) {
     if (e.target === document.getElementById('cartDrawerOverlay')) {

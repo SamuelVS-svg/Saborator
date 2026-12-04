@@ -360,11 +360,6 @@ textarea {
         height: 52px !important;
     }
 
-    .luxury-wa-btn {
-        width: 46px !important;
-        height: 46px !important;
-    }
-
     .ai-chat-panel {
         width: calc(100vw - 24px) !important;
         right: 12px !important;
